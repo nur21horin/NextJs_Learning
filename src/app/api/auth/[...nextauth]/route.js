@@ -18,17 +18,19 @@ export const authOptions = {
       credentials: {
         username: { label: "Username", type: "text", placeholder: "jsmith" },
         password: { label: "Password", type: "password" },
+        secretCode: {
+          label: "Secret code",
+          type: "number",
+          placeholder: "enter code",
+        },
       },
       async authorize(credentials, req) {
-        const res = await fetch("/your/endpoint", {
-          method: "POST",
-          body: JSON.stringify(credentials),
-          headers: { "Content-Type": "application/json" },
-        });
-        const user = await res.json();
-
-        if (res.ok && user) {
-          return user;
+        const { username, password, secretCode } = credentials;
+        const user = userList.find((u) => u.name == username);
+        if (!user) return null;
+        const isePassWordOk=user.password==password;
+        if(isePassWordOk){
+            return user;
         }
 
         return null;
